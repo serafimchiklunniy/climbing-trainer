@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лазалки · Тренажёр</title>
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="logic.js"></script>
+    <script defer src="view.js"></script>
+</head>
+<body>
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+        <filter id="safe-tint" color-interpolation-filters="sRGB">
+            <!-- The green channel carries the shading of the original paw and shield sprites. -->
+            <feColorMatrix values="0 1 0 0 0
+                                   0 1 0 0 0
+                                   0 1 0 0 0
+                                   0 0 0 1 0" result="shading"/>
+            <feFlood style="flood-color: var(--safe)" result="tint"/>
+            <feBlend in="tint" in2="shading" mode="overlay"/>
+            <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+    </svg>
+    <header>
+        <h1>Тренажёр лазания</h1>
+        <button id="help" aria-label="Как играть">
+            <svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+            <span>Как играть</span>
+        </button>
+    </header>
+    <main>
+        <aside class="status">
+            <section class="stats">
+                <h2>
+                    <svg viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15"/></svg>
+                    Карта <span id="map-number"></span>
+                </h2>
+                <div class="row health">Здоровье <img id="heart" width="30" height="30" alt=""></div>
+                <div class="row score">Счёт <strong id="score"></strong></div>
+                <div class="progress">
+                    <div class="row">Пройдено клеток <strong id="count"></strong></div>
+                    <progress id="progress" aria-label="Пройдено безопасных клеток"></progress>
+                </div>
+            </section>
+            <section class="events">
+                <h2>
+                    <svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg>
+                    События
+                </h2>
+                <p id="message" role="status"></p>
+            </section>
+        </aside>
+
+        <div class="board">
+            <div id="field" role="group" aria-label="Игровое поле"></div>
+            <div id="loss" hidden>
+                <h2>Вы упали!</h2>
+                <button id="replay">Переиграть</button>
+            </div>
+        </div>
+
+        <aside class="guide">
+            <h2>Обозначения</h2>
+            <dl>
+                <div>
+                    <dt><span class="sample shield"></span>Щит</dt>
+                    <dd>Вокруг безопасно</dd>
+                </div>
+                <div>
+                    <dt><span class="sample paws"></span>Лапки</dt>
+                    <dd>Одна лапка за каждую опасную клетку рядом</dd>
+                </div>
+                <div>
+                    <dt><span class="sample danger"></span>Опасность</dt>
+                    <dd>Потеря половины сердца</dd>
+                </div>
+            </dl>
+            <label class="row toggle">Подсветка <input id="highlight" type="checkbox" role="switch" checked></label>
+            <label class="row color">Цвет клеток и отметок <input id="color" type="color" value="#67da65"></label>
+        </aside>
+    </main>
+    <footer>
+        <svg viewBox="0 0 24 24"><ellipse cx="4" cy="10" rx="2.5" ry="3.5" transform="rotate(-25 4 10)"/><ellipse cx="9" cy="5.5" rx="2.5" ry="3.5"/><ellipse cx="15.5" cy="5.5" rx="2.5" ry="3.5"/><ellipse cx="20" cy="10" rx="2.5" ry="3.5" transform="rotate(25 20 10)"/><path d="M12 10c-3 0-8 5-8 9s6 2 8 2 8 2 8-2-5-9-8-9"/></svg>
+        С любовью для Камнеступов!
+    </footer>
+    <dialog aria-labelledby="rules-title">
+        <form method="dialog"><button aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+        <h2 id="rules-title">Как играть</h2>
+        <p>Проведите кота по всем безопасным клеткам. Чтобы сделать ход, нажмите на соседнюю клетку.</p>
+        <p><b>Первые три клетки</b> открыты сразу. Они всегда безопасные.</p>
+        <p><b>Щит</b> означает, что вокруг все клетки — безопаски. Сколько лапок на клетке, столько опасных клеток рядом, включая диагонали.</p>
+        <p><b>Три восклицательных знака</b> могут появиться при прыжке рядом с опасной клеткой. Отметка останется до смены карты. Шаг на такую клетку стоит половины сердца.</p>
+        <p><b>Переходы</b> «Волчий коготь» и «Пологий склон» закрыты и в счёт не входят.</p>
+        <p><b>Счёт.</b> Целое сердце в конце карты даёт одно очко, половина сердца даёт пол-очка. На новой карте кот вернётся в левый верхний угол с полным здоровьем.</p>
+        <p><b>Клавиатура.</b> Ходите стрелками или клавишами <b class="keys">W A S D</b>. Для диагоналей используйте <b class="keys">Q E Z X</b>.</p>
+        <p><i><b>Примечание.</b> Дизайн в тренажёре и в игровой может и будет отличаться! Обращайте внимание только на логическую составляющую</b>.</ii></p>
+    </dialog>
+</body>
+</html>
