@@ -34,9 +34,9 @@ function generateDangers() {
 }
 
 function describeSound(count) {
-    if (count === 0) return "Вы ничего не слышите.";
-    const volume = ["", "едва различимый", "тихий", "приглушённый", "громкий", "очень громкий"];
-    return `Вы слышите ${volume[Math.min(count, 5)]} звук осыпающихся камней. [${count}]`;
+    if (count === 0) return "Я ничего не слышу.";
+    const volume = ["", "едва различимый", "тихий", "приглушённый", "громкий", "раскатистый", "громоподобный", "сотрясающий до кончиков ушей"];
+    return `Я слышу ${volume[Math.min(count, 5)]} шорох осыпающихся камней. [${count}]`;
 }
 
 class Climb {
@@ -54,7 +54,7 @@ class Climb {
         this.visited = new Set([0]);
         this.position = 0;
         this.health = 2;
-        this.message = "Карта обновлена. Первый безопасный шаг можно сделать вправо.";
+        this.message = "Карта обновлена.";
     }
 
     moveTo(next) {

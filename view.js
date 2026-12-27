@@ -42,7 +42,6 @@ function render() {
         cell.classList.toggle("reachable", reachable);
         cell.style.setProperty("--mark", open ? `url("new_pics/${mark}.png")` : "none");
         cell.classList.toggle("many", open && !danger && count >= 5);
-        // One tab stop follows the cat. Coordinates distinguish even unrevealed cells.
         cell.tabIndex = here ? 0 : -1;
         cell.disabled = !here && !reachable;
         const location = `Ряд ${Math.floor(i / COLUMNS) + 1}, столбец ${i % COLUMNS + 1}`;
